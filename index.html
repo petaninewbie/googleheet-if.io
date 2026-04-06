@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Informatika SMK - Google Sheets</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1a73e8;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        h2 {
+            color: #2c3e50;
+            background: #ecf0f1;
+            padding: 10px;
+            border-left: 5px solid #1a73e8;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #d93025;
+            margin-top: 25px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table, th, td {
+            border: 1px solid #bdc3c7;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #1a73e8;
+            color: white;
+        }
+        .highlight {
+            background-color: #e8f0fe;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px dashed #1a73e8;
+            margin: 15px 0;
+        }
+        .practical-box {
+            border: 2px solid #27ae60;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f9fffb;
+            margin-top: 20px;
+        }
+        .scenario-text {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+        .copy-table {
+            background-color: #fff;
+            border: 2px dashed #e67e22;
+        }
+        .copy-table th {
+            background-color: #e67e22;
+            color: white;
+        }
+        .copy-table td {
+            font-family: 'Courier New', Courier, monospace;
+            color: #c0392b;
+            font-weight: bold;
+        }
+        .copy-table td:nth-child(1), .copy-table td:nth-child(2), .copy-table td:nth-child(3), .copy-table td:nth-child(6) {
+            color: #333;
+            font-weight: normal;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        @media print {
+            body { background-color: #fff; padding: 0; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; }
+            .practical-box { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>MODUL AJAR: OTOMASI KANTOR DENGAN GOOGLE SHEETS</h1>
+    <p style="text-align: center;"><strong>Target Peserta Didik:</strong> Kelas X SMK | <strong>Topik:</strong> Fungsi & Kolaborasi</p>
+
+    <hr>
+
+    <h2>1. Materi Lengkap: Fungsi & Sharing</h2>
+    
+    <h3>A. Pengenalan Google Sheets</h3>
+    <p>Google Sheets adalah aplikasi pengolah angka berbasis <i>Cloud</i>. Keunggulan utamanya di dunia industri adalah kemampuan <strong>Kolaborasi Real-Time</strong> dan <strong>Penyimpanan Otomatis</strong>.</p>
+    
+    <div class="highlight">
+        <strong>Penting:</strong> Setiap rumus wajib diawali tanda sama dengan (<code>=</code>). Gunakan titik koma (<code>;</code>) atau koma (<code>,</code>) sebagai pemisah argumen sesuai pengaturan regional.
+    </div>
+
+    <h3>B. Daftar Fungsi Utama</h3>
+    <table>
+        <tr>
+            <th>Kategori</th>
+            <th>Fungsi</th>
+            <th>Kegunaan di Kantor/Industri</th>
+        </tr>
+        <tr>
+            <td>Statistik</td>
+            <td><code>=SUM()</code></td>
+            <td>Menghitung total pendapatan atau jumlah stok.</td>
+        </tr>
+        <tr>
+            <td>Statistik</td>
+            <td><code>=AVERAGE()</code></td>
+            <td>Menghitung rata-rata performa atau harga barang.</td>
+        </tr>
+        <tr>
+            <td>Logika</td>
+            <td><code>=IF()</code></td>
+            <td>Menentukan status otomatis (Lulus/Gagal, Aman/Urgent).</td>
+        </tr>
+    </table>
+
+    <h3>C. Fitur Sharing (Kolaborasi)</h3>
+    <ul>
+        <li><strong>Viewer:</strong> Hanya baca (untuk atasan/bos).</li>
+        <li><strong>Commenter:</strong> Bisa memberi masukan (untuk supervisor).</li>
+        <li><strong>Editor:</strong> Bisa mengubah data (untuk rekan kerja/tim).</li>
+    </ul>
+
+    <h2>2. Modul Praktik: Misi Penyelamatan Stok Pak Budi</h2>
+    <div class="practical-box">
+        <div class="scenario-text">
+            <strong>Skenario Kerja:</strong> Kamu baru saja diterima magang sebagai Admin Operasional di bengkel "Maju Jaya Abadi". Pemiliknya, Pak Budi, masih mencatat stok secara manual di buku. Misi kamu adalah mendigitalisasi laporan tersebut!
+        </div>
+        
+        <table>
+            <tr>
+                <th style="background-color: #27ae60;">Tahap</th>
+                <th style="background-color: #27ae60;">Misi & Instruksi Kerja</th>
+                <th style="background-color: #27ae60;">Nalar SMK (Tujuan)</th>
+            </tr>
+            <tr>
+                <td><strong>1. Pondasi Data</strong></td>
+                <td>Buka Google Sheets baru. Salin <i>(Copy)</i> data mentah di bawah ini dan tempel <i>(Paste)</i> di cell <strong>A1</strong>.</td>
+                <td>Di dunia kerja, input data awal harus rapi sebelum sistem otomatisasi bisa berjalan.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Sistem "Berpikir"</strong></td>
+                <td>Hitung <i>Stok Akhir</i>. Gunakan <code>=IF()</code>: Jika Stok Akhir < 5, teks <strong>"BELI LAGI BOS!"</strong>, jika tidak, <strong>"AMAN"</strong>.</td>
+                <td>Kamu melatih komputer menjadi asisten yang bisa "memberi tahu" sebelum stok habis.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Hitung Keuangan</strong></td>
+                <td>Hitung <i>Total Nilai</i> (Stok Akhir * Harga Satuan). Gunakan <code>=SUM()</code> di baris terbawah. Format ke Rupiah.</td>
+                <td>Kesalahan rumus di tahap ini bisa membuat perusahaan salah menghitung modal.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Laporan Atasan</strong></td>
+                <td>Bagikan link file kepada Gurumu dengan hak akses <strong>Viewer</strong>.</td>
+                <td>Etika profesional: Atasan biasanya hanya butuh melihat hasil akhir.</td>
+            </tr>
+        </table>
+        
+        <h3>Data Praktik (Siap Salin / Copy-Paste)</h3>
+        <p><strong>Instruksi:</strong> Blok seluruh tabel di bawah ini dari judul "Nama Barang" sampai pojok kanan bawah, tekan <strong>Ctrl + C</strong>, buka file Google Sheets, klik di cell <strong>A1</strong>, lalu tekan <strong>Ctrl + V</strong>.</p>
+        
+        <table class="copy-table">
+            <tr>
+                <th>Nama Barang</th>
+                <th>Stok Awal</th>
+                <th>Barang Keluar</th>
+                <th>Stok Akhir</th>
+                <th>Status Barang</th>
+                <th>Harga Satuan</th>
+                <th>Total Nilai Aset</th>
+            </tr>
+            <tr>
+                <td>Oli Shell</td>
+                <td>20</td>
+                <td>16</td>
+                <td>(isi rumus)</td>
+                <td>(isi rumus IF)</td>
+                <td>45000</td>
+                <td>(isi rumus)</td>
+            </tr>
+            <tr>
+                <td>Ban Luar IRC</td>
+                <td>15</td>
+                <td>5</td>
+                <td>(isi rumus)</td>
+                <td>(isi rumus IF)</td>
+                <td>150000</td>
+                <td>(isi rumus)</td>
+            </tr>
+            <tr>
+                <td>Busi NGK</td>
+                <td>30</td>
+                <td>28</td>
+                <td>(isi rumus)</td>
+                <td>(isi rumus IF)</td>
+                <td>15000</td>
+                <td>(isi rumus)</td>
+            </tr>
+            <tr>
+                <td>Kampas Rem Depan</td>
+                <td>25</td>
+                <td>10</td>
+                <td>(isi rumus)</td>
+                <td>(isi rumus IF)</td>
+                <td>35000</td>
+                <td>(isi rumus)</td>
+            </tr>
+            <tr>
+                <td>Aki GS Astra</td>
+                <td>10</td>
+                <td>6</td>
+                <td>(isi rumus)</td>
+                <td>(isi rumus IF)</td>
+                <td>250000</td>
+                <td>(isi rumus)</td>
+            </tr>
+            <tr>
+                <td><strong>TOTAL KESELURUHAN</strong></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td>(isi rumus SUM)</td>
+            </tr>
+        </table>
+
+        <div class="highlight" style="background-color: #fff3cd; border-color: #ffc107;">
+            <strong>💡 Cheat Sheet (Bocoran Logika):</strong>
+            <ul>
+                <li><strong>Stok Akhir:</strong> Klik cell <i>Stok Awal</i>, ketik tanda kurang <code>-</code>, klik cell <i>Barang Keluar</i>.</li>
+                <li><strong>Status Barang:</strong> <code>=IF(Cell_Stok_Akhir < 5; "BELI LAGI BOS!"; "AMAN")</code></li>
+                <li><strong>Total Nilai:</strong> Klik cell <i>Stok Akhir</i>, ketik tanda bintang <code>*</code>, klik cell <i>Harga Satuan</i>.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>3. Lembar Refleksi Siswa</h2>
+    <table>
+        <tr>
+            <th>Pertanyaan</th>
+            <th>Jawaban Siswa</th>
+        </tr>
+        <tr>
+            <td>Bagian mana yang paling sulit saat membuat logika IF?</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td>Mengapa hak akses (Viewer/Editor) penting diatur saat membagikan file ke atasan?</td>
+            <td></td>
+        </tr>
+    </table>
+
+    <h2>4. Sistem Penilaian (Rubrik Praktik)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Kriteria</th>
+                <th>Sangat Kompeten (4)</th>
+                <th>Kompeten (3)</th>
+                <th>Kurang (1-2)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Logika Fungsi IF</strong></td>
+                <td>Berjalan sempurna, sesuai instruksi.</td>
+                <td>Logika benar tapi teks salah ketik.</td>
+                <td>Tidak menggunakan fungsi IF.</td>
+            </tr>
+            <tr>
+                <td><strong>Kalkulasi Dasar</strong></td>
+                <td>Pengurangan & SUM berfungsi 100% akurat.</td>
+                <td>Ada 1 cell yang rumusnya tidak tersalin.</td>
+                <td>Dihitung manual pakai kalkulator.</td>
+            </tr>
+            <tr>
+                <td><strong>Format Profesional</strong></td>
+                <td>Format Rupiah (Rp) rapi, tabel menonjol.</td>
+                <td>Ada format angka tapi bukan Rupiah.</td>
+                <td>Tabel polos tanpa garis.</td>
+            </tr>
+            <tr>
+                <td><strong>Etika Sharing</strong></td>
+                <td>Link berhasil dibuka dengan status <strong>Viewer</strong>.</td>
+                <td>Link bisa dibuka tapi status Editor.</td>
+                <td>Link Restricted/Dikunci.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="footer">
+        <p>&copy; 2026 Modul Informatika SMK - Pembelajaran Berbasis Industri (Link and Match)</p>
+    </div>
+</div>
+
+</body>
+</html>
